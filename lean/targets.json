@@ -24,6 +24,30 @@
           "value": "本题询问一对互为镜像的最优纠缠见证能否分属不同的局部酉轨道。论文所给各个最优对的两个成员均处于同一局部酉轨道。"
         }
       },
+      "review": {
+        "boundary_cases": "Local dimension one allows a trivial factor. Zero mirror scalar is included as in the paper. Zero subtraction directions and subtraction coefficients are excluded from the optimality test.",
+        "correspondence": {
+          "conclusion": "The required pair exists and no product of local unitaries conjugates the first witness to the second.",
+          "correspondence": "Dependent basis tuples encode finite tensor coordinates. Quadratic and trace expectations implement the witness predicates. The negated existential of a local unitary family implements distinct local orbits.",
+          "definitions": "Use the state and witness definitions on pages one and two, optimality by positive subtraction on page six and the scalar identity mirror relation in Equation Twenty.",
+          "hypotheses": "A finite tensor system has at least two parties with positive local dimensions. Both matrices are optimal entanglement witnesses and have a nonnegative scalar identity as their sum.",
+          "reviewer": "site-review-TLXIcaVPpzVf-0lY7NOX6T3wwiIfOP_lACAmd8pf-DI",
+          "scope": "The dimensions are existentially chosen with no fixed local size, equality of sizes, positive-partial-transpose requirement or normalization of the witnesses. Both bipartite and multipartite finite systems are in scope.",
+          "source_statement": "Item five of the open problems on page twenty-one asks whether a mirrored pair of optimal witnesses can fail to be related by local unitaries."
+        },
+        "dependencies": "The frozen target imports Mathlib. Its meanings rely on finite tensor bases, convex mixtures of product states, positive semidefiniteness, traces and unitary conjugation.",
+        "domains": "The party count and dimensions range over natural numbers with the stated lower bounds. Operator entries are complex. The mirror scalar and the subtraction coefficient are real.",
+        "evidence": {
+          "audit_sha256": "1554460b21cdf0c07cbe7dceb883ae4a0f323984ce2add5bcac614df89dfb58d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "872bf7403c9f9d055002a3eab4f610ad04d1719530b5c83a82cda04d18a23578"
+        },
+        "nonvacuity": "Each witness must detect a trace-one positive semidefinite state. The paper gives optimal mirrored pairs in finite systems, and the orbit condition is an additional obligation.",
+        "preparer": "site-publication-44ab0073911ae564ac69f35cccaa01d550fa2067",
+        "reviewer": "site-review-TLXIcaVPpzVf-0lY7NOX6T3wwiIfOP_lACAmd8pf-DI",
+        "source_sha256": "dfb97b06b9e9143ee2fc35ef03a866f66ba113843d42b4c63cddf0d1d9ae0aa5",
+        "target_digest": "b9fcfd1c2b5a71b5d693ebbafd36caa11ace052fa0a7abff69ec6da6016e5225"
+      },
       "source": {
         "authors": [
           "Jiheon Seong",
@@ -38,7 +62,7 @@
         "revision": "44ab0073911ae564ac69f35cccaa01d550fa2067",
         "sha256": "dfb97b06b9e9143ee2fc35ef03a866f66ba113843d42b4c63cddf0d1d9ae0aa5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b9fcfd1c2b5a71b5d693ebbafd36caa11ace052fa0a7abff69ec6da6016e5225"
     }
   }
