@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a finite quantum system with $n\\ge 2$ parties, positive local dimensions $d_1,\\ldots,d_n$, and two optimal entanglement witnesses $W,M$ on $H=\\bigotimes_{i=1}^{n}\\mathbb C^{d_i}$ with the following properties?",
+      "id": "finite-tensor-system",
+      "lean_fragment": "  ∃ (parties : ℕ) (dim : Fin parties → ℕ),\n    2 ≤ parties ∧ (∀ i, 0 < dim i) ∧\n    let Basis := (i : Fin parties) → Fin (dim i)\n    let Operator := Matrix Basis Basis ℂ\n    letI : DecidableEq Basis := Classical.decEq Basis",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix $\\rho$ is positive semidefinite and satisfies $\\operatorname{tr}\\rho=1$. A Hermitian operator $A$ is an entanglement witness if $\\langle v,Av\\rangle\\ge 0$ for every product vector $v=x_1\\otimes\\cdots\\otimes x_n$, and $\\operatorname{tr}(A\\rho)<0$ for some density matrix $\\rho$. The product-vector inequality is equivalent to nonnegativity on all fully separable states.",
+      "id": "hermiticity-and-product-tests",
+      "lean_fragment": "    let blockPositive (W : Operator) : Prop :=\n      ∀ x : (i : Fin parties) → Fin (dim i) → ℂ,\n        let v : Basis → ℂ := fun a => ∏ i : Fin parties, x i (a i)\n        0 ≤ (star v ⬝ᵥ (W *ᵥ v)).re\n    let optimalWitness (W : Operator) : Prop :=\n      W.IsHermitian ∧ blockPositive W ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix $\\rho$ is positive semidefinite and satisfies $\\operatorname{tr}\\rho=1$. A Hermitian operator $A$ is an entanglement witness if $\\langle v,Av\\rangle\\ge 0$ for every product vector $v=x_1\\otimes\\cdots\\otimes x_n$, and $\\operatorname{tr}(A\\rho)<0$ for some density matrix $\\rho$. The product-vector inequality is equivalent to nonnegativity on all fully separable states.",
+      "id": "strict-detection-on-a-state",
+      "lean_fragment": "      W.IsHermitian ∧ blockPositive W ∧\n        (∃ ρ : Operator, ρ.PosSemidef ∧ ρ.trace = 1 ∧ (W * ρ).trace.re < 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A witness $A$ is optimal if, for every real $\\varepsilon>0$ and every nonzero positive semidefinite operator $P$, there is a product vector $v$ with $\\langle v,(A-\\varepsilon P)v\\rangle<0$. Trace-one normalization of the witnesses is optional in the source definition.",
+      "id": "positive-subtraction-optimality",
+      "lean_fragment": "        ∀ (ε : ℝ) (P : Operator),\n          0 < ε → P.PosSemidef → P ≠ 0 → ¬ blockPositive (W - (ε : ℂ) • P)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- They are mirrors of each other, meaning that $W+M=\\mu I_H$ for some real $\\mu\\ge 0$.",
+      "id": "scalar-identity-mirroring",
+      "lean_fragment": "    ∃ (W M : Operator) (μ : ℝ),\n      optimalWitness W ∧ optimalWitness M ∧ 0 ≤ μ ∧ W + M = (μ : ℂ) • (1 : Operator) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For every choice of unitary operators $U_i$ on $\\mathbb C^{d_i}$, writing $U=\\bigotimes_{i=1}^{n}U_i$, one has $M\\ne UWU^\\dagger$.",
+      "id": "distinct-local-unitary-orbits",
+      "lean_fragment": "        ¬ (∃ U : (i : Fin parties) → Matrix (Fin (dim i)) (Fin (dim i)) ℂ,\n          (∀ i, (U i)ᴴ * U i = 1 ∧ U i * (U i)ᴴ = 1) ∧\n            let tensorUnitary : Operator := fun a b => ∏ i : Fin parties, U i (a i) (b i)\n            M = tensorUnitary * W * tensorUnitaryᴴ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-44ab0073911ae564ac69f35cccaa01d550fa2067",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks for existence in a finite tensor system with at least two parties. It requires optimality of both witnesses, a nonnegative scalar identity as their sum and failure of every local unitary conjugation to carry one to the other.",
+      "credit": "Jiheon Seong, Anindita Bera, Beatrix C. Hiesmayr, Dariusz Chruściński and Joonwoo Bae pose the question in item five of the open problems in their paper on mirrored entanglement witnesses.",
+      "motivation": "Mirrored witnesses can detect different sets of entangled states. The authors ask whether both witnesses can be optimal and still belong to distinct orbits under changes of local unitary bases.",
+      "statement": "Does there exist a finite quantum system with $n\\ge 2$ parties, positive local dimensions $d_1,\\ldots,d_n$, and two optimal entanglement witnesses $W,M$ on $H=\\bigotimes_{i=1}^{n}\\mathbb C^{d_i}$ with the following properties?\n\n- They are mirrors of each other, meaning that $W+M=\\mu I_H$ for some real $\\mu\\ge 0$.\n- For every choice of unitary operators $U_i$ on $\\mathbb C^{d_i}$, writing $U=\\bigotimes_{i=1}^{n}U_i$, one has $M\\ne UWU^\\dagger$.",
+      "title": "Optimal mirrored entanglement witnesses in distinct local unitary orbits"
+    },
+    "zh": {
+      "contribution": "形式命题询问是否存在一个至少含两个子系统的有限张量系统，其中两个见证均最优，其和为恒等算符的非负实数倍，且任意局部酉共轭都无法把一个见证变成另一个。",
+      "credit": "Jiheon Seong、Anindita Bera、Beatrix C. Hiesmayr、Dariusz Chruściński 和 Joonwoo Bae 在其镜像纠缠见证论文的开放问题第五项中直接提出此问。",
+      "motivation": "镜像见证可以检测不同集合中的纠缠态。作者询问两个见证能否同时最优，并且在局部酉变换下分属不同轨道。",
+      "statement": "是否存在一个具有 $n\\ge 2$ 个子系统的有限维量子系统，其局部维数 $d_1,\\ldots,d_n$ 均为正，并且在 $H=\\bigotimes_{i=1}^{n}\\mathbb C^{d_i}$ 上存在两个满足下列条件的最优纠缠见证 $W,M$？\n\n- 两个见证互为镜像，即存在实数 $\\mu\\ge 0$ 使 $W+M=\\mu I_H$。\n- 对任意一组作用在各自局部空间 $\\mathbb C^{d_i}$ 上的酉算符 $U_i$，记 $U=\\bigotimes_{i=1}^{n}U_i$，均有 $M\\ne UWU^\\dagger$。",
+      "title": "局部酉不等价的最优镜像纠缠见证"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-190611-4BF4-OptimalMirroredWitnessesInDistinctLocalUnitaryOrbits",
+  "review_scope": {
+    "boundary_cases": "Local dimension one allows a trivial factor. Zero mirror scalar is included as in the paper. Zero subtraction directions and subtraction coefficients are excluded from the optimality test.",
+    "correspondence": {
+      "conclusion": "The required pair exists and no product of local unitaries conjugates the first witness to the second.",
+      "correspondence": "Dependent basis tuples encode finite tensor coordinates. Quadratic and trace expectations implement the witness predicates. The negated existential of a local unitary family implements distinct local orbits.",
+      "definitions": "Use the state and witness definitions on pages one and two, optimality by positive subtraction on page six and the scalar identity mirror relation in Equation Twenty.",
+      "hypotheses": "A finite tensor system has at least two parties with positive local dimensions. Both matrices are optimal entanglement witnesses and have a nonnegative scalar identity as their sum.",
+      "reviewer": "site-review-TLXIcaVPpzVf-0lY7NOX6T3wwiIfOP_lACAmd8pf-DI",
+      "scope": "The dimensions are existentially chosen with no fixed local size, equality of sizes, positive-partial-transpose requirement or normalization of the witnesses. Both bipartite and multipartite finite systems are in scope.",
+      "source_statement": "Item five of the open problems on page twenty-one asks whether a mirrored pair of optimal witnesses can fail to be related by local unitaries."
+    },
+    "dependencies": "The frozen target imports Mathlib. Its meanings rely on finite tensor bases, convex mixtures of product states, positive semidefiniteness, traces and unitary conjugation.",
+    "domains": "The party count and dimensions range over natural numbers with the stated lower bounds. Operator entries are complex. The mirror scalar and the subtraction coefficient are real.",
+    "nonvacuity": "Each witness must detect a trace-one positive semidefinite state. The paper gives optimal mirrored pairs in finite systems, and the orbit condition is an additional obligation.",
+    "preparer": "site-publication-44ab0073911ae564ac69f35cccaa01d550fa2067",
+    "reviewer": "site-review-TLXIcaVPpzVf-0lY7NOX6T3wwiIfOP_lACAmd8pf-DI",
+    "source_sha256": "dfb97b06b9e9143ee2fc35ef03a866f66ba113843d42b4c63cddf0d1d9ae0aa5",
+    "target_digest": "b9fcfd1c2b5a71b5d693ebbafd36caa11ace052fa0a7abff69ec6da6016e5225"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jiheon Seong",
+      "Anindita Bera",
+      "Beatrix C. Hiesmayr",
+      "Dariusz Chruściński",
+      "Joonwoo Bae"
+    ],
+    "locator": "Section Six, Open Problems, item five on page twenty-one. The mirror relation is defined in Section Two, subsection B, Equation Twenty on page six. 第二十一页第六节开放问题第五项。镜像关系定义见第六页第二节第二小节第二十式。",
+    "path": "README.md",
+    "prior_credit": "Jiheon Seong, Anindita Bera, Beatrix C. Hiesmayr, Dariusz Chruściński and Joonwoo Bae pose this existence question in the fifth item of their open problems.",
+    "revision": "44ab0073911ae564ac69f35cccaa01d550fa2067",
+    "sha256": "dfb97b06b9e9143ee2fc35ef03a866f66ba113843d42b4c63cddf0d1d9ae0aa5"
+  },
+  "source_digest": "dfb97b06b9e9143ee2fc35ef03a866f66ba113843d42b4c63cddf0d1d9ae0aa5",
+  "sources": {
+    "README.md": {
+      "sha256": "dfb97b06b9e9143ee2fc35ef03a866f66ba113843d42b4c63cddf0d1d9ae0aa5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder\n\ndef wishpool_target_prop : Prop :=\n  ∃ (parties : ℕ) (dim : Fin parties → ℕ),\n    2 ≤ parties ∧ (∀ i, 0 < dim i) ∧\n    let Basis := (i : Fin parties) → Fin (dim i)\n    let Operator := Matrix Basis Basis ℂ\n    letI : DecidableEq Basis := Classical.decEq Basis\n    let blockPositive (W : Operator) : Prop :=\n      ∀ x : (i : Fin parties) → Fin (dim i) → ℂ,\n        let v : Basis → ℂ := fun a => ∏ i : Fin parties, x i (a i)\n        0 ≤ (star v ⬝ᵥ (W *ᵥ v)).re\n    let optimalWitness (W : Operator) : Prop :=\n      W.IsHermitian ∧ blockPositive W ∧\n        (∃ ρ : Operator, ρ.PosSemidef ∧ ρ.trace = 1 ∧ (W * ρ).trace.re < 0) ∧\n        ∀ (ε : ℝ) (P : Operator),\n          0 < ε → P.PosSemidef → P ≠ 0 → ¬ blockPositive (W - (ε : ℂ) • P)\n    ∃ (W M : Operator) (μ : ℝ),\n      optimalWitness W ∧ optimalWitness M ∧ 0 ≤ μ ∧ W + M = (μ : ℂ) • (1 : Operator) ∧\n        ¬ (∃ U : (i : Fin parties) → Matrix (Fin (dim i)) (Fin (dim i)) ℂ,\n          (∀ i, (U i)ᴴ * U i = 1 ∧ U i * (U i)ᴴ = 1) ∧\n            let tensorUnitary : Operator := fun a b => ∏ i : Fin parties, U i (a i) (b i)\n            M = tensorUnitary * W * tensorUnitaryᴴ)\n",
+    "state": "preparing",
+    "target_digest": "b9fcfd1c2b5a71b5d693ebbafd36caa11ace052fa0a7abff69ec6da6016e5225"
+  },
+  "target_id": "proposition"
+}
