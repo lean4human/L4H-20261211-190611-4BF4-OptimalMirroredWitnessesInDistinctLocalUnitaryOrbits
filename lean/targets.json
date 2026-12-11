@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-190611-4BF4-OptimalMirroredWitnessesInDistinctLocalUnitaryOrbits",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite quantum system with $n\\ge 2$ parties, positive local dimensions $d_1,\\ldots,d_n$, and two optimal entanglement witnesses $W,M$ on $H=\\bigotimes_{i=1}^{n}\\mathbb C^{d_i}$ with the following properties?\n\n- They are mirrors of each other, meaning that $W+M=\\mu I_H$ for some real $\\mu\\ge 0$.\n- For every choice of unitary operators $U_i$ on $\\mathbb C^{d_i}$, writing $U=\\bigotimes_{i=1}^{n}U_i$, one has $M\\ne UWU^\\dagger$.",
+          "title": "Optimal mirrored entanglement witnesses in distinct local unitary orbits",
+          "value": "The question asks whether the two members of a mirrored pair of optimal entanglement witnesses can belong to distinct local unitary orbits. The optimal pairs exhibited in the paper lie in the same orbit within each pair."
+        },
+        "zh": {
+          "statement": "是否存在一个具有 $n\\ge 2$ 个子系统的有限维量子系统，其局部维数 $d_1,\\ldots,d_n$ 均为正，并且在 $H=\\bigotimes_{i=1}^{n}\\mathbb C^{d_i}$ 上存在两个满足下列条件的最优纠缠见证 $W,M$？\n\n- 两个见证互为镜像，即存在实数 $\\mu\\ge 0$ 使 $W+M=\\mu I_H$。\n- 对任意一组作用在各自局部空间 $\\mathbb C^{d_i}$ 上的酉算符 $U_i$，记 $U=\\bigotimes_{i=1}^{n}U_i$，均有 $M\\ne UWU^\\dagger$。",
+          "title": "局部酉不等价的最优镜像纠缠见证",
+          "value": "本题询问一对互为镜像的最优纠缠见证能否分属不同的局部酉轨道。论文所给各个最优对的两个成员均处于同一局部酉轨道。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jiheon Seong",
+          "Anindita Bera",
+          "Beatrix C. Hiesmayr",
+          "Dariusz Chruściński",
+          "Joonwoo Bae"
+        ],
+        "locator": "Section Six, Open Problems, item five on page twenty-one. The mirror relation is defined in Section Two, subsection B, Equation Twenty on page six. 第二十一页第六节开放问题第五项。镜像关系定义见第六页第二节第二小节第二十式。",
+        "path": "README.md",
+        "prior_credit": "Jiheon Seong, Anindita Bera, Beatrix C. Hiesmayr, Dariusz Chruściński and Joonwoo Bae pose this existence question in the fifth item of their open problems.",
+        "revision": "44ab0073911ae564ac69f35cccaa01d550fa2067",
+        "sha256": "dfb97b06b9e9143ee2fc35ef03a866f66ba113843d42b4c63cddf0d1d9ae0aa5"
+      },
+      "state": "preparing",
+      "target_digest": "b9fcfd1c2b5a71b5d693ebbafd36caa11ace052fa0a7abff69ec6da6016e5225"
+    }
+  }
 }
