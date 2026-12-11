@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A one-dimensional factor is allowed and does not add entanglement by itself. The positivity conditions exclude empty local bases.",
+      "clause": "finite-tensor-system",
+      "conclusion": "Both witnesses act as matrices on this one finite complex tensor system.",
+      "definitions": "A dependent tuple of local basis indices labels the tensor-product basis over the complex numbers.",
+      "dependencies": "The construction uses finite types, their dependent product, complex scalars and Mathlib matrices.",
+      "hypotheses": "The number of parties is at least two and every dimension is strictly positive.",
+      "nonvacuity": "For example, two local dimensions of three yield a nonempty nine-element product basis. The witness pair still has to meet the other clauses.",
+      "quantifiers": "Existentially choose the natural number of parties, then one natural dimension for each party.",
+      "scope_and_credit": "Seong and coauthors ask for existence in item five and discuss bipartite and multipartite systems in the same paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero local vector contributes the zero tensor vector and gives equality. Nonzero product vectors may be normalized by homogeneity.",
+      "clause": "hermiticity-and-product-tests",
+      "conclusion": "Nonnegative expectation holds on all product vectors and therefore on convex combinations of normalized pure product states.",
+      "definitions": "The product vector has entries equal to the product of its local coordinates. The dot product with its componentwise conjugate is the quadratic form.",
+      "dependencies": "The conversion to full separability uses finite-dimensional normalization, homogeneity and linearity of trace in the state.",
+      "hypotheses": "Each witness is Hermitian. For such an operator the quadratic form is real, so Lean may take its real part.",
+      "nonvacuity": "Product basis vectors occur among the quantified vectors and impose diagonal inequalities. Product superpositions are tested as well.",
+      "quantifiers": "The product test ranges over every family of local complex vectors for each operator tested.",
+      "scope_and_credit": "Equation One states the separable-state condition. Proposition Eight illustrates the pure-product and convexity argument in the multipartite setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trace one excludes the zero matrix and the strict comparison excludes zero expectation. The two witnesses may use different detecting states.",
+      "clause": "strict-detection-on-a-state",
+      "conclusion": "The trace pairing is strictly negative. Together with block positivity this certifies detection of entanglement.",
+      "definitions": "A density matrix is positive semidefinite with trace one. Its pairing with the witness is the trace of their matrix product.",
+      "dependencies": "The comparison in Lean is on the real part of the trace. The trace-one equality in the complex field is the usual state normalization.",
+      "hypotheses": "Hermiticity of the witness and density matrix makes the pairing real by conjugation and cyclicity of trace.",
+      "nonvacuity": "The clause requires an actual state and a strictly negative value, which a positive semidefinite operator cannot supply.",
+      "quantifiers": "For each witness the definition requires some density matrix on the same space as that operator.",
+      "scope_and_credit": "The definition of states is on page one and the witness detection criterion is Equation One on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient zero and the direction zero are excluded because each leaves the witness equal to itself.",
+      "clause": "positive-subtraction-optimality",
+      "conclusion": "No allowed positive subtraction preserves the separable-state nonnegativity necessary for remaining a witness.",
+      "definitions": "Lean negates block positivity of the subtracted operator, which is equivalent to existence of a product vector with negative real expectation.",
+      "dependencies": "The equivalence uses nonnegativity of the trace pairing of two positive semidefinite matrices and the universal product-vector test.",
+      "hypotheses": "The starting operator is already a witness. Subtraction preserves Hermiticity and keeps the pairing with its detecting state negative.",
+      "nonvacuity": "The identity is a nonzero positive semidefinite direction on these finite spaces, so the optimality test has actual instances.",
+      "quantifiers": "For each strictly positive real coefficient and each nonzero positive semidefinite direction, a product test must fail after subtraction.",
+      "scope_and_credit": "Equation Sixteen and the paragraph on optimality give the subtraction criterion. The spanning property discussed there is a sufficient criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition permits the scalar to be zero. In that case simultaneous block positivity forces the quadratic form to vanish on all product vectors and hence forces the operator to vanish.",
+      "clause": "scalar-identity-mirroring",
+      "conclusion": "Each witness is the difference between the same scalar identity and the other witness, as in Equation Twenty.",
+      "definitions": "The mirror equation adds the two matrices and equates their sum to a real scalar times the full identity.",
+      "dependencies": "The identity is on the entire tensor space. The real scalar is embedded in the complex field for matrix scalar multiplication.",
+      "hypotheses": "Both summands satisfy the same optimal-witness predicate and the shared scalar is nonnegative.",
+      "nonvacuity": "The paper supplies actual optimal identity-mirrored pairs. Their local equivalence leaves the concluding orbit condition open.",
+      "quantifiers": "The two witnesses and one common nonnegative real scalar are chosen existentially on the selected tensor system.",
+      "scope_and_credit": "Equation Twenty is the original mirror relation. The connecting observable in the generalized formulation belongs to the separate second question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The local identities are admissible, so an equal pair fails this condition. On a one-dimensional factor a phase has no effect on conjugation.",
+      "clause": "distinct-local-unitary-orbits",
+      "conclusion": "There is no equality between the second witness and the local tensor unitary conjugation of the first. Taking adjoints shows that the reverse conjugation is excluded as well.",
+      "definitions": "A local unitary satisfies both inverse identities with its adjoint. Its tensor product has entries formed by multiplying local entries.",
+      "dependencies": "Finite tensor-product matrix coordinates and the complex conjugate transpose express the local orbit action.",
+      "hypotheses": "The matrices act separately on the same local spaces used to type the two witnesses.",
+      "nonvacuity": "Local unitary families exist for every dimension choice under review. The obligation requires ruling out all of them for one actual optimal mirror pair.",
+      "quantifiers": "For the chosen pair the target excludes every family of locally typed unitary matrices mapping the first witness to the second.",
+      "scope_and_credit": "The five authors pose this orbit question directly in item five on page twenty-one. The paper exhibits locally equivalent optimal pairs.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "872bf7403c9f9d055002a3eab4f610ad04d1719530b5c83a82cda04d18a23578",
+  "repository": "lean4human/L4H-20261211-190611-4BF4-OptimalMirroredWitnessesInDistinctLocalUnitaryOrbits",
+  "reviewer_operation": "site-review-TLXIcaVPpzVf-0lY7NOX6T3wwiIfOP_lACAmd8pf-DI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six anchored clauses cover the finite tensor-system quantifiers, Hermiticity and separable-state nonnegativity, strict detection by each witness, optimality by positive subtraction, scalar identity mirroring and exclusion of all local unitary conjugations. These are the conditions of item five, with its definitions on pages one, two and six and its finite bipartite and multipartite context. The original authors credit, proposition direction and open-as-of reference match the original paper.",
+  "source_digest": "dfb97b06b9e9143ee2fc35ef03a866f66ba113843d42b4c63cddf0d1d9ae0aa5",
+  "target_id": "proposition"
+}
